@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disponibilidad SITR · Codelco El Teniente</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface: #ffffff; --border: #e4e4e0; --grid: #ececec;
+    --text: #191919; --muted: #666666;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+    --good: #0aac23; --bad: #dc3c3d; --warn: #fbb315;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #111; --surface: #191919; --border: #2c2c2c; --grid: #2a2a2a; --text: #efefef; --muted: #9c9c9c; --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px clamp(12px, 3vw, 28px) 40px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .take { font-size: 15px; margin: 0 0 14px; line-height: 1.5; }
+  .pill { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .pill i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .banner { display: none; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; margin-bottom: 14px; }
+  .banner.on { display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .kpi .n { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .kpi .v { font-size: 32px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kpi .s { font-size: 12.5px; margin-top: 4px; }
+  .ok { color: var(--good); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+  .nota { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  .seg button.on { background: var(--text); color: var(--surface); }
+  select, input[type=search] { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  label.chk { font-size: 13px; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+  .lienzo { position: relative; height: 280px; }
+  .tw { max-height: 460px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); padding: 6px 8px; position: sticky; top: 0; background: var(--surface); }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+  td.r, th.r { text-align: right; }
+  footer { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.5; }
+  a { color: var(--s1); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Disponibilidad SITR · Codelco El Teniente</h1>
+      <div class="sub" id="sub">Cargando…</div>
+    </div>
+    <span class="pill" id="estado"><i></i><span>…</span></span>
+  </header>
+  <div class="banner" id="banner"></div>
+  <p class="take" id="take"></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Evolución del % de señales válidas</h2>
+      <p class="nota">Una lectura por hora del tablero del Coordinador.</p>
+      <div class="ctrl"><div class="seg" id="rango"><button data-h="24">24 h</button><button data-h="168" class="on">7 días</button><button data-h="720">30 días</button><button data-h="0">Todo</button></div></div>
+      <div class="lienzo"><canvas id="cHist" aria-label="Evolución del porcentaje de señales válidas"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Señales por subestación</h2>
+      <p class="nota">Válidas e inválidas en la última lectura.</p>
+      <div class="lienzo"><canvas id="cSsee" aria-label="Señales válidas e inválidas por subestación"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Codelco completo, mes a mes</h2>
+      <p class="nota">% de disponibilidad mensual según el resumen del Coordinador (la última barra es el mes en curso).</p>
+      <div class="lienzo"><canvas id="cMes" aria-label="Disponibilidad mensual de Codelco"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Señales inválidas de El Teniente</h2>
+      <p class="nota" id="notaInv"></p>
+      <div class="tw"><table><thead><tr><th>Grupo</th><th>SSEE</th><th>Señal</th><th>Calidad</th></tr></thead><tbody id="tInv"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Detalle de las señales</h2>
+    <p class="nota" id="notaDet"></p>
+    <div class="ctrl">
+      <select id="fGrupo"><option value="">Todos los grupos</option></select>
+      <select id="fSsee"><option value="">Todas las subestaciones</option></select>
+      <label class="chk"><input type="checkbox" id="fInv"> Solo inválidas</label>
+      <input type="search" id="fTxt" placeholder="Buscar señal…">
+    </div>
+    <div class="tw"><table><thead><tr><th>Grupo</th><th>SSEE</th><th>Señal (ID_TEXT)</th><th>Tipo</th><th class="r">Valor</th><th>Calidad</th><th>Enlace</th><th>IRN</th></tr></thead><tbody id="tDet"></tbody></table></div>
+  </section>
+
+  <footer>
+    Fuente: tablero «Disponibilidad OnLine de SITR» del Coordinador Eléctrico Nacional (coordinador.cl), leído automáticamente cada hora.
+    Una señal está disponible cuando su calidad es «Válido». COTEN = enlace CODELCOTEN (S/E Cobre, Sewell, Traful); COTE = enlace CODELCOTE_DNPI (EDAC Teniente y EDACCEX); MINERO = señales de Codelco en S/E Minero (vía CELEO_REDES).
+    Datos descargables: <a href="data/historial.csv">historial.csv</a> · <a href="data/estado.json">estado.json</a>.
+  </footer>
+</div>
+
+<script>
+const GR = ['COTEN', 'COTE', 'MINERO'];
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TZ = 'America/Santiago';
+const fp = (v) => v == null ? '–' : v.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+const fi = (v) => v == null ? '–' : v.toLocaleString('es-CL');
+const fd = (iso, o = { dateStyle: 'short', timeStyle: 'short' }) => iso ? new Date(iso).toLocaleString('es-CL', { timeZone: TZ, ...o }) : '–';
+const esc = (s) => (s ?? '').toString().replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let E = null, H = [], horas = 168, cH, cS, cM;
+
+async function cargar() {
+  try {
+    const q = '?t=' + Date.now();
+    const [e, h] = await Promise.all([fetch('data/estado.json' + q).then((r) => r.json()), fetch('data/historial.json' + q).then((r) => r.ok ? r.json() : [])]);
+    E = e; H = h; pintar();
+  } catch (err) {
+    document.getElementById('sub').textContent = 'Aún no hay datos: el primer ciclo de lectura no ha terminado.';
+  }
+}
+
+function pintar() {
+  const t = E.el_teniente || {}, ref = E.referencias || {};
+  document.getElementById('sub').textContent = `Leído ${fd(E.leido)} (hora de Chile)` + (E.fuente_actualizado ? ` · dato del Coordinador ${E.fuente_actualizado}` : '');
+  const min = E.leido ? (Date.now() - new Date(E.leido)) / 60000 : Infinity;
+  let col = css('--good'), txt = '✓ Al día';
+  if (E.error) { col = css('--bad'); txt = '✕ Falló la última lectura'; } else if (min > 150) { col = css('--warn'); txt = `! Sin lecturas hace ${Math.round(min / 60)} h`; }
+  const pe = document.getElementById('estado'); pe.querySelector('i').style.background = col; pe.querySelector('span').textContent = txt;
+  const b = document.getElementById('banner');
+  if (E.error) { b.innerHTML = `<b>✕ La última lectura falló</b> (${esc(fd(E.error.cuando))}): ${esc(E.error.mensaje)}. Se muestran los últimos datos buenos.`; b.className = 'banner on'; } else b.className = 'banner';
+
+  document.getElementById('take').innerHTML = (t.invalidas > 0
+    ? `<span class="bad">✕</span> Hay <b>${fi(t.invalidas)}</b> señales de El Teniente inválidas: <b>${fi(t.validas)}</b> de <b>${fi(t.total)}</b> válidas (${fp(t.pct)}).`
+    : `<span class="ok">✓</span> Todas las señales de El Teniente están válidas: <b>${fi(t.validas)}</b> de <b>${fi(t.total)}</b> (${fp(t.pct)}).`)
+    + ` Codelco completo está en <b>${fp(ref.Codelco?.pct)}</b> y el sistema nacional en <b>${fp(ref.Sistema?.pct)}</b>.`;
+
+  const card = (n, d, sub) => `<div class="card kpi"><div class="n">${n}</div><div class="v">${fp(d?.pct)}</div><div class="d">${fi(d?.validas)} de ${fi(d?.total)} ${sub}</div><div class="s">${d?.invalidas > 0 ? `<span class="bad">✕</span> ${fi(d.invalidas)} inválidas` : '<span class="ok">✓</span> Sin inválidas'}</div></div>`;
+  document.getElementById('kpis').innerHTML = card('Total El Teniente', t, 'señales') + GR.map((g) => card(g, E.grupos?.[g], '· ' + esc((E.grupos?.[g]?.descripcion || '').split('(')[0].trim()))).join('')
+    + card('Codelco completo', ref.Codelco, 'señales') + card('Sistema nacional', ref.Sistema, 'señales');
+
+  hist(); ssee(); mes(); tablas();
+}
+
+function base() {
+  Chart.defaults.color = css('--muted'); Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  return { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { position: 'top', align: 'start', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'rectRounded', color: css('--text') } },
+      tooltip: { backgroundColor: css('--surface'), titleColor: css('--text'), bodyColor: css('--text'), borderColor: css('--border'), borderWidth: 1, padding: 10 } },
+    scales: { x: { grid: { display: false }, border: { color: css('--border') } }, y: { grid: { color: css('--grid') }, border: { display: false } } } };
+}
+function dibujar(ref, id, type, data, o) { if (ref) { ref.data = data; ref.options = o; ref.update(); return ref; } return new Chart(document.getElementById(id), { type, data, options: o }); }
+
+function hist() {
+  const desde = horas ? Date.now() - horas * 3600e3 : 0;
+  const p = H.filter((x) => new Date(x.t) >= desde);
+  const labels = p.map((x) => fd(x.t, horas && horas <= 24 ? { timeStyle: 'short' } : { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }));
+  const ser = [['el_teniente', 'El Teniente', '--s1'], ['codelco', 'Codelco', '--s2'], ['sistema', 'Sistema', '--s3']];
+  const datasets = ser.map(([k, n, c]) => ({ label: n, data: p.map((x) => x[k]), borderColor: css(c), backgroundColor: css(c), borderWidth: 2, pointRadius: p.length < 40 ? 3 : 0, pointHoverRadius: 5, tension: 0, spanGaps: true }));
+  const vals = p.flatMap((x) => ser.map(([k]) => x[k])).filter((v) => v != null);
+  const o = base();
+  o.scales.y.min = vals.length ? Math.max(0, Math.floor(Math.min(...vals) - 1)) : 90; o.scales.y.max = 100;
+  o.scales.y.ticks = { callback: (v) => v + ' %' }; o.scales.x.ticks = { maxTicksLimit: 8, maxRotation: 0 };
+  o.plugins.tooltip.callbacks = { label: (c) => ` ${c.dataset.label}: ${fp(c.parsed.y)}` };
+  cH = dibujar(cH, 'cHist', 'line', { labels, datasets }, o);
+}
+
+function ssee() {
+  const f = []; for (const g of GR) for (const [s, d] of Object.entries(E.grupos?.[g]?.por_ssee || {})) f.push({ s: `${s} (${g})`, ...d });
+  const o = base(); o.indexAxis = 'y';
+  o.scales = { x: { stacked: true, grid: { color: css('--grid') }, border: { display: false }, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { color: css('--text') } } };
+  o.plugins.tooltip.callbacks = { footer: (it) => { const r = f[it[0].dataIndex]; return `Total ${r.total} · ${fp(100 * r.validas / r.total)} válidas`; } };
+  const ds = [['✓ Válidas', f.map((r) => r.validas), '--good'], ['✕ Inválidas', f.map((r) => r.total - r.validas), '--bad']]
+    .map(([label, data, c]) => ({ label, data, backgroundColor: css(c), borderRadius: 4, borderSkipped: false, borderColor: css('--surface'), borderWidth: { right: 2 }, barPercentage: 0.7 }));
+  cS = dibujar(cS, 'cSsee', 'bar', { labels: f.map((r) => r.s), datasets: ds }, o);
+}
+
+function mes() {
+  const m = E.mensual_codelco || [];
+  const o = base(); o.plugins.legend.display = false;
+  const lo = m.length ? Math.max(0, Math.floor(Math.min(...m.map((x) => x.pct)) - 3)) : 80;
+  o.scales.y.min = lo; o.scales.y.max = 100; o.scales.y.ticks = { callback: (v) => v + ' %' };
+  o.plugins.tooltip.callbacks = { label: (c) => ' Codelco: ' + fp(c.parsed.y) };
+  cM = dibujar(cM, 'cMes', 'bar', { labels: m.map((x) => x.periodo), datasets: [{ data: m.map((x) => x.pct), backgroundColor: css('--s2'), borderRadius: 4, barPercentage: 0.7 }] }, o);
+}
+
+function todas() { return GR.flatMap((g) => (E.grupos?.[g]?.senales || []).map((s) => ({ ...s, grupo: g }))); }
+function tablas() {
+  const inv = todas().filter((s) => !s.valida);
+  document.getElementById('notaInv').textContent = inv.length ? `${inv.length} señal(es) con calidad distinta de «Válido».` : 'Ninguna señal inválida en la última lectura.';
+  document.getElementById('tInv').innerHTML = inv.map((s) => `<tr><td>${s.grupo}</td><td>${esc(s.ssee)}</td><td>${esc(s.senal)}</td><td class="bad">✕ ${esc(s.calidad)}</td></tr>`).join('')
+    || '<tr><td colspan="4"><span class="ok">✓</span> Sin señales inválidas</td></tr>';
+  const fg = document.getElementById('fGrupo'), fs = document.getElementById('fSsee'), g0 = fg.value, s0 = fs.value;
+  fg.innerHTML = '<option value="">Todos los grupos</option>' + GR.map((g) => `<option ${g === g0 ? 'selected' : ''}>${g}</option>`).join('');
+  const ss = [...new Set(todas().filter((s) => !fg.value || s.grupo === fg.value).map((s) => s.ssee))].sort();
+  fs.innerHTML = '<option value="">Todas las subestaciones</option>' + ss.map((x) => `<option ${x === s0 ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  detalle();
+}
+function detalle() {
+  const g = fGrupo.value, ss = fSsee.value, inv = fInv.checked, q = fTxt.value.trim().toUpperCase();
+  const l = todas().filter((s) => (!g || s.grupo === g) && (!ss || s.ssee === ss) && (!inv || !s.valida) && (!q || `${s.senal} ${s.irn} ${s.ssee} ${s.tag}`.toUpperCase().includes(q)))
+    .sort((a, b) => (a.valida - b.valida) || a.grupo.localeCompare(b.grupo) || (a.ssee || '').localeCompare(b.ssee || '') || (a.senal || '').localeCompare(b.senal || ''));
+  document.getElementById('notaDet').textContent = `${l.length} de ${todas().length} señales · inválidas primero.`;
+  document.getElementById('tDet').innerHTML = l.map((s) => `<tr><td>${s.grupo}</td><td>${esc(s.ssee)}</td><td>${esc(s.senal)}</td><td>${s.tipo === 'A' ? 'Analógica' : s.tipo === 'D' ? 'Digital' : esc(s.tipo)}</td><td class="r">${esc(s.valor)}</td><td>${s.valida ? '<span class="ok">✓</span> ' + esc(s.calidad) : '<span class="bad">✕ ' + esc(s.calidad) + '</span>'}</td><td>${esc(s.enlace)}</td><td>${esc(s.irn)}</td></tr>`).join('');
+}
+
+document.getElementById('rango').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#rango button').forEach((x) => x.classList.toggle('on', x === b)); horas = +b.dataset.h; hist(); });
+fGrupo.addEventListener('change', tablas); [fSsee, fInv].forEach((el) => el.addEventListener('change', detalle)); fTxt.addEventListener('input', detalle);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { [cH, cS, cM].forEach((c) => c && c.destroy()); cH = cS = cM = null; if (E) pintar(); });
+cargar(); setInterval(cargar, 5 * 60 * 1000);
+</script>
+</body>
+</html>
