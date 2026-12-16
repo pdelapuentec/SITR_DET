@@ -116,7 +116,7 @@ def procesar(crudo, ahora):
                                          "senal": ["ID_TEXT"], "calidad": ["CALIDAD"], "enlace": ["ENLACE"], "tag": ["TAG"]}.items()}
         senales = []
         for f in d["filas"]:
-            s = {k: (" ".join(f[j].split()) if j is not None and j < len(f) else None) for k, j in i.items()}
+            s = {k: (" ".join((f[j] or "").split()) if j is not None and j < len(f) else None) for k, j in i.items()}
             s["valida"] = (s["calidad"] or "").upper().startswith("V")
             senales.append(s)
         por_ssee = {}
@@ -166,6 +166,7 @@ def main():
         crudo = asyncio.run(leer())
         if not crudo.get("ok"):
             raise RuntimeError(crudo.get("motivo", "respuesta inesperada del tablero"))
+        estado = procesar(crudo, ahora)
     except Exception as e:  # deja el último estado bueno y marca el error
         ruta = DATA / "estado.json"
         estado = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
@@ -174,7 +175,6 @@ def main():
         print("ERROR:", e)
         sys.exit(1)
 
-    estado = procesar(crudo, ahora)
     guardar(DATA / "estado.json", estado)
 
     ruta_h = DATA / "historial.json"
