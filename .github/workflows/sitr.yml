@@ -1,0 +1,69 @@
+name: Lectura SITR El Teniente
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # cada hora, al minuto 7 (hora UTC)
+  workflow_dispatch:
+    inputs:
+      correo:
+        description: "Enviar el correo de resumen ahora (si/no)"
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitr
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Leer el tablero del Coordinador
+        id: lectura
+        continue-on-error: true
+        run: python scripts/leer_sitr.py
+
+      - name: Correo diario (12:00 de Chile)
+        env:
+          SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
+          SMTP_PUERTO: ${{ secrets.SMTP_PUERTO }}
+          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
+          SMTP_CLAVE: ${{ secrets.SMTP_CLAVE }}
+          SMTP_REMITENTE: ${{ secrets.SMTP_REMITENTE }}
+          CORREO_PARA: ${{ secrets.CORREO_PARA }}
+          URL_PAGINA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          HOY=$(TZ=America/Santiago date +%F)
+          HORA=$(TZ=America/Santiago date +%H)
+          ULTIMO=$(cat docs/data/ultimo_correo.txt 2>/dev/null || echo "")
+          if [ "${{ github.event.inputs.correo }}" = "si" ] || { [ "$HORA" -ge 12 ] && [ "$ULTIMO" != "$HOY" ]; }; then
+            if [ -n "$SMTP_SERVIDOR" ]; then
+              python scripts/correo.py && echo "$HOY" > docs/data/ultimo_correo.txt
+            else
+              echo "Correo no configurado (faltan los secretos SMTP_*)."
+            fi
+          fi
+
+      - name: Guardar los datos en el repositorio
+        run: |
+          git config user.name "sitr-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Lectura SITR $(TZ=America/Santiago date '+%d-%m-%Y %H:%M')"
+          git pull --rebase --autostash
+          git push
