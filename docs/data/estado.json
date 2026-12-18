@@ -2684,5 +2684,8 @@
    "pct": 96.2
   }
  ],
- "error": null
+ "error": {
+  "mensaje": "Page.evaluate: Error: Request aborted\n    at e.nt (https://qap-prd.coordinador.cl/ext/resources/qmfe/sense-client/8.527.16/67925.a779ad5b4626ec15395a.js:2:286291)\n    at https://qap-prd.coordinador.cl/ext/resources/assets/external/requirejs/require.js:2:95841\n    at https://qap-prd.coordinador.cl/ext/resources/assets/external/requirejs/require.js:2:95979\n    at l.$digest (https://qap-prd.coordinador.cl/ext/resources/assets/external/requirejs/require.js:2:101335)\n    at l.$apply (https://qap-prd.coordinador.cl/ext/resources/assets/external/requirejs/require.js:2:103328)\n    at Object.R [as $apply] (https://qap-prd.coordinador.cl/ext/resources/qmfe/qmfe-sense-client-basement/0.17.2/qmfe-sense-client-basement.js:2:169549)\n    at https://qap-prd.coordinador.cl/ext/resources/qmfe/sense-client/8.527.16/35289.adfb62173dbc6d4e3f51.js:1:5649",
+  "cuando": "2026-12-18T22:36:11+00:00"
+ }
 }
