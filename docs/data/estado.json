@@ -1,6 +1,6 @@
 {
- "leido": "2026-12-20T10:35:20+00:00",
- "fuente_actualizado": "20-12-2026 07:19",
+ "leido": "2026-12-20T11:34:17+00:00",
+ "fuente_actualizado": "20-12-2026 08:29",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -87,7 +87,7 @@
     {
      "irn": "2021926221",
      "ssee": "COBRE",
-     "valor": "13.872",
+     "valor": "13.889",
      "tipo": "A",
      "senal": "COBRE 13. BP2G V",
      "calidad": "Válido",
@@ -98,7 +98,7 @@
     {
      "irn": "2021925221",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "50.020",
      "tipo": "A",
      "senal": "COBRE 13. BP2G F",
      "calidad": "Válido",
@@ -109,7 +109,7 @@
     {
      "irn": "2021924221",
      "ssee": "COBRE",
-     "valor": "13.872",
+     "valor": "13.889",
      "tipo": "A",
      "senal": "COBRE 13. BP1G V",
      "calidad": "Válido",
@@ -120,7 +120,7 @@
     {
      "irn": "2021923221",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "50.020",
      "tipo": "A",
      "senal": "COBRE 13. BP1G F",
      "calidad": "Válido",
@@ -230,7 +230,7 @@
     {
      "irn": "2012658221",
      "ssee": "COBRE",
-     "valor": "-1.678",
+     "valor": "-1.783",
      "tipo": "A",
      "senal": "COBRE TR9 BTQ",
      "calidad": "Válido",
@@ -241,7 +241,7 @@
     {
      "irn": "2012657221",
      "ssee": "COBRE",
-     "valor": "-7.910",
+     "valor": "-8.115",
      "tipo": "A",
      "senal": "COBRE TR9 BTP",
      "calidad": "Válido",
@@ -252,7 +252,7 @@
     {
      "irn": "2012654221",
      "ssee": "COBRE",
-     "valor": "7.760",
+     "valor": "8.012",
      "tipo": "A",
      "senal": "COBRE TR9 ATP",
      "calidad": "Válido",
@@ -263,7 +263,7 @@
     {
      "irn": "2012652221",
      "ssee": "COBRE",
-     "valor": "1.891",
+     "valor": "1.912",
      "tipo": "A",
      "senal": "COBRE TR9 ATQ",
      "calidad": "Válido",
@@ -406,7 +406,7 @@
     {
      "irn": "827996221",
      "ssee": "SEWELL",
-     "valor": "33.326",
+     "valor": "33.336",
      "tipo": "A",
      "senal": "SEWELL 33 BP1 V",
      "calidad": "Válido",
@@ -472,7 +472,7 @@
     {
      "irn": "827972221",
      "ssee": "SEWELL",
-     "valor": "111.266",
+     "valor": "111.489",
      "tipo": "A",
      "senal": "SEWELL 110 BP2 V",
      "calidad": "Válido",
@@ -483,7 +483,7 @@
     {
      "irn": "827970221",
      "ssee": "SEWELL",
-     "valor": "50.089",
+     "valor": "49.996",
      "tipo": "A",
      "senal": "SEWELL 110 BP1 F",
      "calidad": "Válido",
@@ -494,7 +494,7 @@
     {
      "irn": "827966221",
      "ssee": "SEWELL",
-     "valor": "111.388",
+     "valor": "111.555",
      "tipo": "A",
      "senal": "SEWELL 110 BP1 V",
      "calidad": "Válido",
@@ -538,7 +538,7 @@
     {
      "irn": "827073221",
      "ssee": "SEWELL",
-     "valor": "0.705",
+     "valor": "0.605",
      "tipo": "A",
      "senal": "SEWELL TR3 BTQ",
      "calidad": "Válido",
@@ -549,7 +549,7 @@
     {
      "irn": "827071221",
      "ssee": "SEWELL",
-     "valor": "-7.549",
+     "valor": "-7.665",
      "tipo": "A",
      "senal": "SEWELL TR3 BTP",
      "calidad": "Válido",
@@ -560,7 +560,7 @@
     {
      "irn": "827068221",
      "ssee": "SEWELL",
-     "valor": "-0.536",
+     "valor": "-0.493",
      "tipo": "A",
      "senal": "SEWELL TR3 ATQ",
      "calidad": "Válido",
@@ -571,7 +571,7 @@
     {
      "irn": "827067221",
      "ssee": "SEWELL",
-     "valor": "7.479",
+     "valor": "7.594",
      "tipo": "A",
      "senal": "SEWELL TR3 ATP",
      "calidad": "Válido",
@@ -593,7 +593,7 @@
     {
      "irn": "827047221",
      "ssee": "SEWELL",
-     "valor": "0.694",
+     "valor": "0.594",
      "tipo": "A",
      "senal": "SEWELL TR2 BTQ",
      "calidad": "Válido",
@@ -604,7 +604,7 @@
     {
      "irn": "827045221",
      "ssee": "SEWELL",
-     "valor": "-7.510",
+     "valor": "-7.641",
      "tipo": "A",
      "senal": "SEWELL TR2 BTP",
      "calidad": "Válido",
@@ -637,7 +637,7 @@
     {
      "irn": "827012221",
      "ssee": "SEWELL",
-     "valor": "0.724",
+     "valor": "0.600",
      "tipo": "A",
      "senal": "SEWELL TR1 BTQ",
      "calidad": "Válido",
@@ -648,7 +648,7 @@
     {
      "irn": "827011221",
      "ssee": "SEWELL",
-     "valor": "-7.501",
+     "valor": "-7.654",
      "tipo": "A",
      "senal": "SEWELL TR1 BTP",
      "calidad": "Válido",
@@ -659,7 +659,7 @@
     {
      "irn": "827008221",
      "ssee": "SEWELL",
-     "valor": "1.755",
+     "valor": "1.820",
      "tipo": "A",
      "senal": "SEWELL TR1 ATQ",
      "calidad": "Válido",
@@ -670,7 +670,7 @@
     {
      "irn": "827007221",
      "ssee": "SEWELL",
-     "valor": "7.290",
+     "valor": "7.376",
      "tipo": "A",
      "senal": "SEWELL TR1 ATP",
      "calidad": "Válido",
@@ -923,7 +923,7 @@
     {
      "irn": "826715221",
      "ssee": "SEWELL",
-     "valor": "-11.247",
+     "valor": "-11.545",
      "tipo": "A",
      "senal": "SEWELL 110 HL1 P",
      "calidad": "Válido",
@@ -934,7 +934,7 @@
     {
      "irn": "826714221",
      "ssee": "SEWELL",
-     "valor": "0.664",
+     "valor": "0.641",
      "tipo": "A",
      "senal": "SEWELL 110 HL1 Q",
      "calidad": "Válido",
@@ -989,7 +989,7 @@
     {
      "irn": "793174211",
      "ssee": "COBRE",
-     "valor": "23.188",
+     "valor": "23.150",
      "tipo": "A",
      "senal": "COBRE TEMP",
      "calidad": "Válido",
@@ -1000,7 +1000,7 @@
     {
      "irn": "793046211",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "50.030",
      "tipo": "A",
      "senal": "COBRE 110 BP2 F",
      "calidad": "Válido",
@@ -1011,7 +1011,7 @@
     {
      "irn": "793043211",
      "ssee": "COBRE",
-     "valor": "110.902",
+     "valor": "111.036",
      "tipo": "A",
      "senal": "COBRE 110 BP2 V",
      "calidad": "Válido",
@@ -1022,7 +1022,7 @@
     {
      "irn": "793020211",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "50.030",
      "tipo": "A",
      "senal": "COBRE 110 BP1 F",
      "calidad": "Válido",
@@ -1033,7 +1033,7 @@
     {
      "irn": "793017211",
      "ssee": "COBRE",
-     "valor": "110.902",
+     "valor": "111.036",
      "tipo": "A",
      "senal": "COBRE 110 BP1 V",
      "calidad": "Válido",
@@ -1077,7 +1077,7 @@
     {
      "irn": "277320231",
      "ssee": "TRAFUL",
-     "valor": "0.032",
+     "valor": "0.031",
      "tipo": "A",
      "senal": "TRAFUL TR2 ATP",
      "calidad": "Válido",
@@ -1187,7 +1187,7 @@
     {
      "irn": "277273231",
      "ssee": "TRAFUL",
-     "valor": "50.091",
+     "valor": "50.009",
      "tipo": "A",
      "senal": "TRAFUL 110 BP2 F",
      "calidad": "Válido",
@@ -1275,7 +1275,7 @@
     {
      "irn": "277236231",
      "ssee": "TRAFUL",
-     "valor": "0.530",
+     "valor": "0.547",
      "tipo": "A",
      "senal": "TRAFUL 110 H1 Q",
      "calidad": "Válido",
@@ -1286,7 +1286,7 @@
     {
      "irn": "277235231",
      "ssee": "TRAFUL",
-     "valor": "50.116",
+     "valor": "49.974",
      "tipo": "A",
      "senal": "TRAFUL 33 BP2 F",
      "calidad": "Válido",
@@ -1341,7 +1341,7 @@
     {
      "irn": "277216231",
      "ssee": "TRAFUL",
-     "valor": "22.380",
+     "valor": "22.420",
      "tipo": "A",
      "senal": "TRAFUL TEMP",
      "calidad": "Válido",
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.130",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1363,7 +1363,7 @@
     {
      "irn": "277209231",
      "ssee": "TRAFUL",
-     "valor": "-10.687",
+     "valor": "-10.713",
      "tipo": "A",
      "senal": "TRAFUL 110 H2 P",
      "calidad": "Válido",
@@ -1440,7 +1440,7 @@
     {
      "irn": "277160231",
      "ssee": "TRAFUL",
-     "valor": "-12.217",
+     "valor": "-12.295",
      "tipo": "A",
      "senal": "TRAFUL 110 H1 P",
      "calidad": "Válido",
@@ -1550,7 +1550,7 @@
     {
      "irn": "277114231",
      "ssee": "TRAFUL",
-     "valor": "-1.062",
+     "valor": "-0.892",
      "tipo": "A",
      "senal": "TRAFUL 110 H4 Q",
      "calidad": "Válido",
@@ -1561,7 +1561,7 @@
     {
      "irn": "277111231",
      "ssee": "TRAFUL",
-     "valor": "34.959",
+     "valor": "34.949",
      "tipo": "A",
      "senal": "TRAFUL 33 BP2 V",
      "calidad": "Válido",
@@ -1627,7 +1627,7 @@
     {
      "irn": "277078231",
      "ssee": "TRAFUL",
-     "valor": "0.035",
+     "valor": "0.033",
      "tipo": "A",
      "senal": "TRAFUL TR1 ATP",
      "calidad": "Válido",
@@ -1715,7 +1715,7 @@
     {
      "irn": "277009231",
      "ssee": "TRAFUL",
-     "valor": "0.039",
+     "valor": "0.041",
      "tipo": "A",
      "senal": "TRAFUL TR1 ATQ",
      "calidad": "Válido",
@@ -1737,7 +1737,7 @@
     {
      "irn": "276998231",
      "ssee": "TRAFUL",
-     "valor": "111.769",
+     "valor": "111.827",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 V",
      "calidad": "Válido",
@@ -1792,7 +1792,7 @@
     {
      "irn": "276955231",
      "ssee": "TRAFUL",
-     "valor": "-1.107",
+     "valor": "-0.927",
      "tipo": "A",
      "senal": "TRAFUL 110 H3 Q",
      "calidad": "Válido",
@@ -1858,7 +1858,7 @@
     {
      "irn": "276935231",
      "ssee": "TRAFUL",
-     "valor": "11.381",
+     "valor": "11.483",
      "tipo": "A",
      "senal": "TRAFUL 110 H3 P",
      "calidad": "Válido",
@@ -1880,7 +1880,7 @@
     {
      "irn": "276933231",
      "ssee": "TRAFUL",
-     "valor": "111.801",
+     "valor": "111.885",
      "tipo": "A",
      "senal": "TRAFUL 110 BP2 V",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.084",
+     "valor": "50.033",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2045,7 +2045,7 @@
     {
      "irn": "276854231",
      "ssee": "TRAFUL",
-     "valor": "11.390",
+     "valor": "11.437",
      "tipo": "A",
      "senal": "TRAFUL 110 H4 P",
      "calidad": "Válido",
@@ -2100,7 +2100,7 @@
     {
      "irn": "276812231",
      "ssee": "TRAFUL",
-     "valor": "1.382",
+     "valor": "1.162",
      "tipo": "A",
      "senal": "TRAFUL 110 H2 Q",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "3.060",
+     "valor": "3.240",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2273,7 +2273,7 @@
     {
      "irn": "1115129211",
      "ssee": "EDACTRO",
-     "valor": "0.100",
+     "valor": "0.080",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE P",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.850",
+     "valor": "9.010",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-4.110",
+     "valor": "-4.010",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2317,7 +2317,7 @@
     {
      "irn": "1115099211",
      "ssee": "EDACTRO",
-     "valor": "-0.120",
+     "valor": "-0.110",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON3 TENIENTE Q",
      "calidad": "Válido",
@@ -2643,15 +2643,15 @@
  "referencias": {
   "Codelco": {
    "total": 1587,
-   "validas": 1535,
-   "invalidas": 52,
-   "pct": 96.72
+   "validas": 1511,
+   "invalidas": 76,
+   "pct": 95.21
   },
   "Sistema": {
    "total": 80155,
-   "validas": 75809,
-   "invalidas": 4346,
-   "pct": 94.58
+   "validas": 75645,
+   "invalidas": 4510,
+   "pct": 94.37
   }
  },
  "mensual_codelco": [
@@ -2680,8 +2680,8 @@
    "pct": 96.6
   },
   {
-   "periodo": "20-12-2026 07:19",
-   "pct": 96.7
+   "periodo": "20-12-2026 08:29",
+   "pct": 95.2
   }
  ],
  "error": null
