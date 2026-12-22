@@ -1,6 +1,6 @@
 {
- "leido": "2026-12-22T14:52:23+00:00",
- "fuente_actualizado": "22-12-2026 11:43",
+ "leido": "2026-12-22T15:49:14+00:00",
+ "fuente_actualizado": "22-12-2026 12:43",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.040",
+     "valor": "49.950",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "49.970",
+     "valor": "49.918",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "2.490",
+     "valor": "2.570",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.320",
+     "valor": "8.440",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-3.950",
+     "valor": "-3.820",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2649,9 +2649,9 @@
   },
   "Sistema": {
    "total": 80152,
-   "validas": 75872,
-   "invalidas": 4280,
-   "pct": 94.66
+   "validas": 75300,
+   "invalidas": 4852,
+   "pct": 93.95
   }
  },
  "mensual_codelco": [
@@ -2680,7 +2680,7 @@
    "pct": 96.6
   },
   {
-   "periodo": "22-12-2026 11:43",
+   "periodo": "22-12-2026 12:43",
    "pct": 96.1
   }
  ],
