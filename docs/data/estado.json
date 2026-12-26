@@ -1,6 +1,6 @@
 {
- "leido": "2026-12-26T03:45:37+00:00",
- "fuente_actualizado": "26-12-2026 00:39",
+ "leido": "2026-12-26T04:47:27+00:00",
+ "fuente_actualizado": "26-12-2026 01:39",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "49.990",
+     "valor": "50.010",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.011",
+     "valor": "50.015",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2251,7 +2251,7 @@
     {
      "irn": "1115133211",
      "ssee": "EDACTRO",
-     "valor": "0.020",
+     "valor": "0.030",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE P",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "2.440",
+     "valor": "2.630",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.820",
+     "valor": "8.510",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-4.030",
+     "valor": "-4.060",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2643,15 +2643,15 @@
  "referencias": {
   "Codelco": {
    "total": 1587,
-   "validas": 1532,
-   "invalidas": 55,
-   "pct": 96.53
+   "validas": 1546,
+   "invalidas": 41,
+   "pct": 97.42
   },
   "Sistema": {
    "total": 80159,
-   "validas": 73063,
-   "invalidas": 7096,
-   "pct": 91.15
+   "validas": 73088,
+   "invalidas": 7071,
+   "pct": 91.18
   }
  },
  "mensual_codelco": [
@@ -2680,8 +2680,8 @@
    "pct": 96.6
   },
   {
-   "periodo": "26-12-2026 00:39",
-   "pct": 96.5
+   "periodo": "26-12-2026 01:39",
+   "pct": 97.4
   }
  ],
  "error": null
