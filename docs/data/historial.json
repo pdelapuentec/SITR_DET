@@ -2618,5 +2618,15 @@
   "COTEN": 100.0,
   "COTE": 100.0,
   "MINERO": 100.0
+ },
+ {
+  "t": "2026-12-27T23:34:33+00:00",
+  "el_teniente": 100.0,
+  "inv_teniente": 0,
+  "codelco": 97.92,
+  "sistema": 93.47,
+  "COTEN": 100.0,
+  "COTE": 100.0,
+  "MINERO": 100.0
  }
 ]
