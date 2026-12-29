@@ -1,6 +1,6 @@
 {
- "leido": "2026-12-29T18:52:10+00:00",
- "fuente_actualizado": "29-12-2026 15:43",
+ "leido": "2026-12-29T19:51:52+00:00",
+ "fuente_actualizado": "29-12-2026 16:43",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -98,7 +98,7 @@
     {
      "irn": "2021925221",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "COBRE 13. BP2G F",
      "calidad": "Válido",
@@ -120,7 +120,7 @@
     {
      "irn": "2021923221",
      "ssee": "COBRE",
-     "valor": "50.070",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "COBRE 13. BP1G F",
      "calidad": "Válido",
@@ -307,7 +307,7 @@
     {
      "irn": "950994221",
      "ssee": "SEWELL",
-     "valor": "OFF",
+     "valor": "ON",
      "tipo": "D",
      "senal": "SEWELL FALLA-RTU3",
      "calidad": "Válido",
@@ -549,7 +549,7 @@
     {
      "irn": "827071221",
      "ssee": "SEWELL",
-     "valor": "-8.119",
+     "valor": "-8.295",
      "tipo": "A",
      "senal": "SEWELL TR3 BTP",
      "calidad": "Válido",
@@ -923,7 +923,7 @@
     {
      "irn": "826715221",
      "ssee": "SEWELL",
-     "valor": "-12.252",
+     "valor": "-12.277",
      "tipo": "A",
      "senal": "SEWELL 110 HL1 P",
      "calidad": "Válido",
@@ -989,7 +989,7 @@
     {
      "irn": "793174211",
      "ssee": "COBRE",
-     "valor": "27.406",
+     "valor": "27.744",
      "tipo": "A",
      "senal": "COBRE TEMP",
      "calidad": "Válido",
@@ -1000,7 +1000,7 @@
     {
      "irn": "793046211",
      "ssee": "COBRE",
-     "valor": "50.080",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "COBRE 110 BP2 F",
      "calidad": "Válido",
@@ -1011,7 +1011,7 @@
     {
      "irn": "793043211",
      "ssee": "COBRE",
-     "valor": "110.229",
+     "valor": "109.421",
      "tipo": "A",
      "senal": "COBRE 110 BP2 V",
      "calidad": "Válido",
@@ -1022,7 +1022,7 @@
     {
      "irn": "793020211",
      "ssee": "COBRE",
-     "valor": "50.080",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "COBRE 110 BP1 F",
      "calidad": "Válido",
@@ -1033,7 +1033,7 @@
     {
      "irn": "793017211",
      "ssee": "COBRE",
-     "valor": "110.229",
+     "valor": "109.421",
      "tipo": "A",
      "senal": "COBRE 110 BP1 V",
      "calidad": "Válido",
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.100",
+     "valor": "49.960",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.080",
+     "valor": "50.012",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "3.060",
+     "valor": "3.010",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.910",
+     "valor": "9.430",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-5.610",
+     "valor": "-5.600",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2649,9 +2649,9 @@
   },
   "Sistema": {
    "total": 80140,
-   "validas": 76273,
-   "invalidas": 3867,
-   "pct": 95.17
+   "validas": 76294,
+   "invalidas": 3846,
+   "pct": 95.2
   }
  },
  "mensual_codelco": [
@@ -2680,7 +2680,7 @@
    "pct": 96.6
   },
   {
-   "periodo": "29-12-2026 15:43",
+   "periodo": "29-12-2026 16:43",
    "pct": 96.2
   }
  ],
