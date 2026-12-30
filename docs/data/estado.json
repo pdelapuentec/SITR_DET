@@ -1,6 +1,6 @@
 {
- "leido": "2026-12-30T13:59:16+00:00",
- "fuente_actualizado": "30-12-2026 10:53",
+ "leido": "2026-12-30T14:53:46+00:00",
+ "fuente_actualizado": "30-12-2026 11:49",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.020",
+     "valor": "49.980",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.037",
+     "valor": "50.010",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2251,7 +2251,7 @@
     {
      "irn": "1115133211",
      "ssee": "EDACTRO",
-     "valor": "0.020",
+     "valor": "0.060",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE P",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "0.400",
+     "valor": "3.390",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2295,7 +2295,7 @@
     {
      "irn": "1115117211",
      "ssee": "EDACTRO",
-     "valor": "0.080",
+     "valor": "0.040",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE P",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-5.840",
+     "valor": "-4.130",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2317,7 +2317,7 @@
     {
      "irn": "1115099211",
      "ssee": "EDACTRO",
-     "valor": "-0.090",
+     "valor": "-0.330",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON3 TENIENTE Q",
      "calidad": "Válido",
@@ -2643,15 +2643,15 @@
  "referencias": {
   "Codelco": {
    "total": 1587,
-   "validas": 1522,
-   "invalidas": 65,
-   "pct": 95.9
+   "validas": 1526,
+   "invalidas": 61,
+   "pct": 96.16
   },
   "Sistema": {
    "total": 80301,
-   "validas": 76587,
-   "invalidas": 3714,
-   "pct": 95.37
+   "validas": 76664,
+   "invalidas": 3637,
+   "pct": 95.47
   }
  },
  "mensual_codelco": [
@@ -2680,8 +2680,8 @@
    "pct": 96.6
   },
   {
-   "periodo": "30-12-2026 10:53",
-   "pct": 95.9
+   "periodo": "30-12-2026 11:49",
+   "pct": 96.2
   }
  ],
  "error": null
