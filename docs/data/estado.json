@@ -1,6 +1,6 @@
 {
- "leido": "2027-01-02T03:46:49+00:00",
- "fuente_actualizado": "02-01-2027 00:39",
+ "leido": "2027-01-02T04:48:28+00:00",
+ "fuente_actualizado": "02-01-2027 01:43",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.030",
+     "valor": "49.970",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.050",
+     "valor": "49.985",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2251,7 +2251,7 @@
     {
      "irn": "1115133211",
      "ssee": "EDACTRO",
-     "valor": "0.020",
+     "valor": "0.030",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE P",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "2.480",
+     "valor": "2.680",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2273,7 +2273,7 @@
     {
      "irn": "1115129211",
      "ssee": "EDACTRO",
-     "valor": "0.100",
+     "valor": "0.110",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE P",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.900",
+     "valor": "8.200",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-3.810",
+     "valor": "-3.800",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2317,7 +2317,7 @@
     {
      "irn": "1115099211",
      "ssee": "EDACTRO",
-     "valor": "-0.200",
+     "valor": "-0.180",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON3 TENIENTE Q",
      "calidad": "Válido",
@@ -2649,9 +2649,9 @@
   },
   "Sistema": {
    "total": 80285,
-   "validas": 76495,
-   "invalidas": 3790,
-   "pct": 95.28
+   "validas": 76477,
+   "invalidas": 3808,
+   "pct": 95.26
   }
  },
  "mensual_codelco": [
@@ -2680,7 +2680,7 @@
    "pct": 96.6
   },
   {
-   "periodo": "02-01-2027 00:39",
+   "periodo": "02-01-2027 01:43",
    "pct": 96.5
   }
  ],
