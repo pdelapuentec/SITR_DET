@@ -1,6 +1,6 @@
 {
- "leido": "2027-01-02T14:36:44+00:00",
- "fuente_actualizado": "02-01-2027 11:29",
+ "leido": "2027-01-02T15:35:56+00:00",
+ "fuente_actualizado": "02-01-2027 12:29",
  "el_teniente": {
   "total": 234,
   "validas": 234,
@@ -1352,7 +1352,7 @@
     {
      "irn": "277215231",
      "ssee": "TRAFUL",
-     "valor": "50.060",
+     "valor": "50.100",
      "tipo": "A",
      "senal": "TRAFUL 33 BP1 F",
      "calidad": "Válido",
@@ -1968,7 +1968,7 @@
     {
      "irn": "276889231",
      "ssee": "TRAFUL",
-     "valor": "50.063",
+     "valor": "50.107",
      "tipo": "A",
      "senal": "TRAFUL 110 BP1 F",
      "calidad": "Válido",
@@ -2262,7 +2262,7 @@
     {
      "irn": "1115130211",
      "ssee": "EDACTRO",
-     "valor": "2.810",
+     "valor": "3.030",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON6 TENIENTE Q",
      "calidad": "Válido",
@@ -2284,7 +2284,7 @@
     {
      "irn": "1115120211",
      "ssee": "EDACTRO",
-     "valor": "8.460",
+     "valor": "8.920",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON5 TENIENTE Q",
      "calidad": "Válido",
@@ -2306,7 +2306,7 @@
     {
      "irn": "1115109211",
      "ssee": "EDACTRO",
-     "valor": "-3.780",
+     "valor": "-3.660",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON4 TENIENTE Q",
      "calidad": "Válido",
@@ -2328,7 +2328,7 @@
     {
      "irn": "1115098211",
      "ssee": "EDACTRO",
-     "valor": "0.020",
+     "valor": "0.000",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON3 TENIENTE P",
      "calidad": "Válido",
@@ -2361,7 +2361,7 @@
     {
      "irn": "1115047211",
      "ssee": "EDACTRO",
-     "valor": "-0.460",
+     "valor": "0.000",
      "tipo": "A",
      "senal": "EDACTRO CODELCO ESCALON1 TENIENTE Q",
      "calidad": "Válido",
@@ -2649,9 +2649,9 @@
   },
   "Sistema": {
    "total": 80285,
-   "validas": 76048,
-   "invalidas": 4237,
-   "pct": 94.72
+   "validas": 76351,
+   "invalidas": 3934,
+   "pct": 95.1
   }
  },
  "mensual_codelco": [
@@ -2680,7 +2680,7 @@
    "pct": 96.6
   },
   {
-   "periodo": "02-01-2027 11:29",
+   "periodo": "02-01-2027 12:29",
    "pct": 96.5
   }
  ],
